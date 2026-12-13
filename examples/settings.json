@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "split": "time",
+  "holdout": 0.25,
+  "disable_models": [],
+  "disable_factors": ["b.clear"],
+  "interactions": ["a.fit*a.clear", "a.fit*b.appeal"],
+  "l2": 0.2,
+  "objective": "total",
+  "min_coverage": 0.5,
+  "min_standalone_coverage": 0.1,
+  "min_standalone_mean": 0
+}
