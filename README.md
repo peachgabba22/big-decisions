@@ -115,4 +115,15 @@ Time validation holds out the last fraction of distinct times, keeping ties toge
 
 Reports separate `training` and `holdout` under one frozen profile from `full_history` under the final deployment profile. For total payoff, `train_minus_holdout` compares payoff per case across different sample sizes. Otherwise it compares accuracy or mean payoff. A positive gap warns about possible overfitting. Inspect the three policy results, retention and warnings even after a perfect replay. The full refit uses all cases, including held-out ones.
 
+## Mutation testing
+
+Run from the checkout in a clean virtual environment without API credentials. Collection tests replace the transport with local fixtures.
+
+```sh
+python -m pip install -e ".[test]" pytest-gremlins==1.16.0
+python -m pytest -q --gremlins --gremlin-targets=big_decisions --gremlin-no-coverage-filter --gremlin-workers=6 --gremlin-report=json,console --gremlin-mutant-timeout=45
+```
+
+This runs the suite against one source change at a time, including changes outside the lines covered by the baseline. Inspect `coverage/gremlins/gremlins.json` for surviving changes, errors and timeouts. A passing baseline alone says nothing about which changes the tests detected. Keep the report local because it contains absolute paths.
+
 Keep private data and generated files outside version control. The [MIT license](LICENSE) applies. [Cover artwork](assets/cover.md).

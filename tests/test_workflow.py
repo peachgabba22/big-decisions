@@ -1,9 +1,10 @@
 import json
+from contextlib import redirect_stdout
+from io import StringIO
 
 import pytest
 
 from big_decisions.cli import main
-from big_decisions.demo import demo
 from big_decisions.schema import (
     Expert,
     Matrix,
@@ -19,7 +20,15 @@ from big_decisions.workflow import apply, split, train, tune
 @pytest.fixture(scope="module")
 def sample(tmp_path_factory):
     directory = tmp_path_factory.mktemp("demo")
-    demo(directory)
+    stdout = StringIO()
+    with redirect_stdout(stdout):
+        assert main(["demo", str(directory)]) == 0
+    summary = json.loads(stdout.getvalue())
+    assert summary["exact"]["full_history"]["matches"] == 120
+    assert summary["compact"]["full_history"]["matches"] == 111
+    assert summary["exact"]["holdout"]["matches"] == 29
+    assert summary["filter"]["holdout"]["combined"]["total"] == 32
+    assert summary["filter"]["warnings"] == []
     return directory
 
 
@@ -123,7 +132,7 @@ def test_disable_tune_and_reject_drift(sample):
         apply(m, profile)
 
 
-def test_cli_roundtrip(sample, tmp_path):
+def test_cli_roundtrip(sample, tmp_path, capsys):
     p, r, out, edited = [
         str(tmp_path / name) for name in ["profile", "report", "out", "edited"]
     ]
@@ -142,6 +151,33 @@ def test_cli_roundtrip(sample, tmp_path):
         )
         == 0
     )
+    summary = json.loads(capsys.readouterr().out)
+    report = json.loads((tmp_path / "report").read_text())
+    assert summary["profile_hash"] == report["full_profile_hash"]
     assert main(["tune", p, "examples/overrides.json", "--out", edited]) == 0
+    assert json.loads(capsys.readouterr().out) == {"modified": True, "evaluated": False}
     assert main(["apply", edited, str(sample / "new.json"), "--out", out]) == 0
+    assert json.loads(capsys.readouterr().out) == {"cases": 5}
     assert len(json.loads((tmp_path / "out").read_text())["predictions"]) == 5
+
+
+def test_demo_groups_and_features(sample):
+    report = json.loads((sample / "exact.report.json").read_text())
+    assert report["train_minus_holdout"] == pytest.approx(1 / 30)
+    m, _, _ = history(sample)
+    assert len({r.group for r in m.rows}) == 15
+    assert read(sample / "exact.profile.json", Profile).settings.interactions == [
+        "a.fit*a.clear"
+    ]
+    assert (
+        read(sample / "compact.profile.json", Profile).settings.interactions == "none"
+    )
+
+
+def test_cli_protects_profile(sample, tmp_path, capsys):
+    path = tmp_path / "profile"
+    original = (sample / "compact.profile.json").read_bytes()
+    path.write_bytes(original)
+    assert main(["tune", str(path), "examples/overrides.json", "--out", str(path)]) == 2
+    assert "separate input" in capsys.readouterr().err
+    assert path.read_bytes() == original
