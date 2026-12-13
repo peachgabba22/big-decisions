@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "big-decisions"
+version = "0.1.0"
+description = "Fit inspectable expert replicas and decision filters over OpenRouter Decisions matrices"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.12,<2", "pydantic>=2.7,<3", "httpx>=0.27,<1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+big-decisions = "big_decisions.cli:main"
+
+[tool.setuptools]
+packages = ["big_decisions"]

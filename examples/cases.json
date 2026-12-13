@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"b1","time":1,"group":"winter","state":"Field notes on migration routes of coastal birds.","options":{"n":"Nature","f":"Fantasy","t":"Travel"}},
+    {"id":"b2","time":2,"group":"spring","state":"A guide to the island rail network for visitors.","options":{"n":"Nature","t":"Travel"}}
+  ]
+}

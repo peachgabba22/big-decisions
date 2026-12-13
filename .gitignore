@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.egg-info/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.env*
+runs/
+*.sqlite*
+*.json
+*.jsonl
+!examples/*.json
