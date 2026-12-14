@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Imitate an expert at a fraction of the cost with a team of Decisions models.</strong></p>
 
-<img src="assets/pilot.png" alt="One large processor and six small processors produce the same signal, with a stack of coins on one side and a single coin on the other." width="100%">
+<img src="assets/cover.png" alt="A paper owl shows a triangle card to three little robots sorting shapes." width="100%">
 
 Give Big Decisions a history of expert choices. It learns how to combine answers from smaller models to pick the same option or skip. You choose the features, then fit and adjust their weights offline.
 
