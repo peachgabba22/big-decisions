@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "kind": "aggregate_results",
+  "period": [
+    "2026-11-25",
+    "2026-12-12"
+  ],
+  "currency": "USD",
+  "expert": "Gemini 4 Neon",
+  "suite_size": 6,
+  "inference": {
+    "all": {
+      "series": 257,
+      "expert": 8.107386,
+      "suite": 0.491703636
+    },
+    "priced": {
+      "series": 254,
+      "expert": 8.020722,
+      "suite": 0.485848604
+    },
+    "walk_forward": {
+      "series": 78,
+      "expert": 2.631312,
+      "suite": 0.18679594
+    }
+  },
+  "historical_fit": {
+    "cases": 254,
+    "profile": "exact",
+    "same_pick": 111,
+    "same_skip": 143,
+    "extra": 0,
+    "missed": 0,
+    "opposite": 0,
+    "expert": {
+      "picks": 111,
+      "stake": 333.42062,
+      "profit": 131.57938
+    },
+    "suite": {
+      "picks": 111,
+      "stake": 333.42062,
+      "profit": 131.57938
+    }
+  },
+  "walk_forward": {
+    "period": [
+      "2026-12-07",
+      "2026-12-12"
+    ],
+    "cases": 78,
+    "profile": "regularized",
+    "same_pick": 35,
+    "same_skip": 34,
+    "extra": 6,
+    "missed": 3,
+    "opposite": 0,
+    "expert": {
+      "picks": 38,
+      "stake": 106.32409,
+      "profit": 33.67591
+    },
+    "suite": {
+      "picks": 41,
+      "stake": 110.79746,
+      "profit": 19.20254
+    }
+  }
+}

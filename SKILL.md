@@ -5,7 +5,7 @@ description: Copy expert choices or fit a constrained confirmation policy from a
 
 # Big Decisions
 
-Use the CLI from this checkout. Read the [input contracts and commands](README.md). Install with `python -m pip install -e .` in an isolated environment. Run `python -m big_decisions demo runs/demo` to see complete synthetic inputs and outputs.
+Use the CLI from this checkout. Read the [feature guide, input contracts and commands](GUIDE.md). Install with `python -m pip install -e .` in an isolated environment. Run `python -m big_decisions demo runs/demo` to see complete synthetic inputs and outputs.
 
 1. Establish the task, action set, skip meaning, time of decision and split unit. Keep cases, expert actions and optional payoffs in separate version 1 files. Require unique IDs and an explicit action or null for each case.
 2. Prefer a saved matrix. Otherwise preview `big-decisions collect PLAN CASES`. Review redaction, historical availability and model suitability. Never run live collection or retry a failed call without spending authorization and approved limits. Only use OpenRouter Decisions. Keep the same cache to resume.
